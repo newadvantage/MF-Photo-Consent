@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo &amp; Video Session Consent — MF Landscape &amp; Design · Luxury Pools by MF</title>
+<meta name="description" content="Everything you need to know about your property photo session — and where to say yes. Takes about two minutes.">
+<meta property="og:title" content="May we photograph your outdoor space?">
+<meta property="og:description" content="A short consent form & session scheduler from MF Landscape & Design and Luxury Pools by MF. Takes about two minutes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1e3d31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3d31'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%23d9c294' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --evergreen: #1e3d31;
+    --evergreen-deep: #142921;
+    --evergreen-soft: #2a5244;
+    --cream: #f6f2e7;
+    --card: #fffdf7;
+    --line: #e7dfcc;
+    --gold: #b28a4c;
+    --gold-soft: #d9c294;
+    --pool: #2f6f7e;
+    --ink: #26302b;
+    --muted: #5d6761;
+    --error: #8c2f24;
+    --error-bg: #fdf1ef;
+    --error-line: #e3b4ac;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --script: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+    background:
+        radial-gradient(60rem 24rem at 85% -20%, rgba(217, 194, 148, 0.16), transparent 60%),
+        radial-gradient(50rem 26rem at 0% 120%, rgba(47, 111, 126, 0.25), transparent 55%),
+        linear-gradient(160deg, var(--evergreen-deep), var(--evergreen) 70%);
+    color: var(--cream);
+    text-align: center;
+    padding: 2.75rem 1.25rem 5rem;
+}
+.brandline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+}
+.brandline .sep { color: rgba(217, 194, 148, 0.55); }
+.masthead h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 6.5vw, 3.2rem);
+    line-height: 1.12;
+    margin: 1.1rem auto 0.75rem;
+    max-width: 22ch;
+}
+.masthead .lede {
+    margin: 0 auto;
+    max-width: 36rem;
+    color: rgba(246, 242, 231, 0.85);
+    font-size: 1.02rem;
+}
+.masthead .timechip {
+    display: inline-block;
+    margin-top: 1.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-soft);
+    border: 1px solid rgba(217, 194, 148, 0.45);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+}
+
+/* ---------- Layout & cards ---------- */
+main {
+    max-width: 46rem;
+    margin: -3rem auto 3rem;
+    padding: 0 1rem;
+}
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.7rem 1.6rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 2px rgba(28, 42, 34, 0.05), 0 14px 34px -20px rgba(28, 42, 34, 0.25);
+}
+@media (min-width: 560px) { .card { padding: 2.1rem 2.3rem; } }
+.eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 0.35rem;
+}
+.card h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.65rem;
+    line-height: 1.2;
+    color: var(--evergreen);
+    margin: 0 0 0.8rem;
+}
+.card p { margin: 0 0 0.9rem; }
+.card p:last-child { margin-bottom: 0; }
+.smallprint { font-size: 0.86rem; color: var(--muted); }
+.pill {
+    display: inline-block;
+    background: rgba(30, 61, 49, 0.06);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.86rem;
+    color: var(--evergreen);
+    margin-bottom: 1rem;
+}
+
+/* ---------- Steps ---------- */
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.3rem 3.1rem;
+}
+ol.steps li:last-child { padding-bottom: 0; }
+ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gold);
+    border: 1px solid var(--gold-soft);
+    border-radius: 50%;
+    background: #fff;
+}
+ol.steps li + li::after {
+    content: "";
+    position: absolute;
+    left: 1.05rem;
+    top: -1.05rem;
+    height: 0.85rem;
+    width: 1px;
+    background: var(--gold-soft);
+    opacity: 0.6;
+}
+ol.steps strong { color: var(--evergreen); display: block; margin-bottom: 0.15rem; }
+
+/* ---------- Checklist ---------- */
+ul.checklist { list-style: none; margin: 0; padding: 0; }
+ul.checklist li {
+    position: relative;
+    padding: 0.32rem 0 0.32rem 2.2rem;
+}
+ul.checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0.42rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    border: 1px solid var(--gold-soft);
+    border-radius: 50%;
+    background: #fff;
+}
+.reassure {
+    margin-top: 1.1rem;
+    padding: 0.85rem 1.1rem;
+    background: rgba(30, 61, 49, 0.05);
+    border-left: 3px solid var(--gold-soft);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.92rem;
+    color: var(--evergreen);
+}
+
+/* ---------- Twilight card ---------- */
+.card.twilight {
+    background: linear-gradient(140deg, #1b2140 0%, #35305a 45%, #6d4a63 85%, #8a5a60 100%);
+    border-color: #35305a;
+    color: #f3edf8;
+}
+.card.twilight .eyebrow { color: var(--gold-soft); }
+.card.twilight h2 { color: #fdf8ee; }
+.twilight-badge {
+    display: none;
+    margin-top: 1.1rem;
+    padding: 0.7rem 1.05rem;
+    background: rgba(253, 248, 238, 0.12);
+    border: 1px solid rgba(217, 194, 148, 0.55);
+    border-radius: 12px;
+    font-size: 0.92rem;
+}
+.twilight-badge.show { display: block; }
+
+/* ---------- Form ---------- */
+fieldset { border: 0; margin: 0; padding: 0; }
+.field { margin-bottom: 1.15rem; }
+.field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--evergreen);
+    margin-bottom: 0.35rem;
+}
+.field .hint { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="date"], input[type="time"], textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #d6cdb6;
+    border-radius: 10px;
+    padding: 0.72rem 0.85rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+textarea { min-height: 5.5rem; resize: vertical; }
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--evergreen);
+    box-shadow: 0 0 0 3px rgba(178, 138, 76, 0.25);
+}
+.invalid { border-color: var(--error) !important; background: #fffafa; }
+.grid2 { display: grid; gap: 0 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.radio-row { display: flex; gap: 1.5rem; padding-top: 0.2rem; }
+.radio-row label { display: flex; align-items: center; gap: 0.45rem; font-weight: 400; font-size: 0.95rem; margin: 0; }
+.radio-row input { accent-color: var(--evergreen); width: 1.1rem; height: 1.1rem; }
+
+/* Consent blocks */
+label.consent {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.05rem 1.15rem;
+    margin-bottom: 0.9rem;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.15s, background 0.15s;
+}
+label.consent:hover { border-color: var(--gold-soft); }
+label.consent.invalid { border-color: var(--error); background: #fffafa; }
+label.consent input[type="checkbox"] {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.12rem;
+    accent-color: var(--evergreen);
+    flex-shrink: 0;
+}
+label.consent strong { display: block; color: var(--evergreen); margin-bottom: 0.2rem; font-size: 0.98rem; }
+label.consent span.body { font-size: 0.9rem; color: var(--ink); line-height: 1.55; display: block; }
+label.agree {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    font-size: 0.92rem;
+    margin-bottom: 0.7rem;
+    cursor: pointer;
+}
+label.agree input { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; accent-color: var(--evergreen); }
+.privacy-note {
+    margin-top: 1.2rem;
+    padding: 0.95rem 1.15rem;
+    background: rgba(47, 111, 126, 0.07);
+    border-left: 3px solid var(--pool);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.9rem;
+    color: var(--evergreen);
+}
+
+/* Signature */
+.sig-preview {
+    font-family: var(--script);
+    font-size: 2.1rem;
+    line-height: 1.25;
+    color: var(--evergreen);
+    min-height: 2.9rem;
+    padding: 0.2rem 0.2rem 0.35rem;
+    border-bottom: 1px solid var(--gold-soft);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.sig-preview.empty { color: #b9b29e; font-size: 1.6rem; }
+.sig-date { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    padding: 0.9rem 1.7rem;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(178, 138, 76, 0.5); }
+.btn-primary { background: var(--evergreen); color: var(--cream); border: 1px solid var(--evergreen); width: 100%; }
+.btn-primary:hover { background: var(--evergreen-soft); }
+.btn-primary[disabled] { opacity: 0.6; cursor: default; }
+.btn-secondary { background: transparent; color: var(--evergreen); border: 1.5px solid var(--evergreen); }
+.btn-secondary:hover { background: rgba(30, 61, 49, 0.07); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0.9rem 0 0.3rem; }
+.btn-row .btn { flex: 1 1 12rem; }
+.linklike {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--evergreen);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Errors & success */
+.errorbox {
+    display: none;
+    background: var(--error-bg);
+    border: 1px solid var(--error-line);
+    color: var(--error);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.92rem;
+}
+.errorbox.show { display: block; }
+.errorbox ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.card.success { border-top: 4px solid var(--gold); }
+.success-check {
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: 0.9rem;
+}
+.success-when {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--evergreen);
+    margin: 0.2rem 0 0.1rem;
+}
+.success-where { color: var(--muted); font-size: 0.95rem; margin-top: 0; }
+.success h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--evergreen);
+    margin: 1.5rem 0 0.4rem;
+}
+#copyFeedback { color: var(--evergreen); font-size: 0.85rem; display: none; margin-left: 0.5rem; }
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 0 1.25rem 3rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+footer .brands {
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--evergreen);
+    margin-bottom: 0.6rem;
+}
+footer a { color: var(--evergreen); }
+footer .tiny { font-size: 0.78rem; margin-top: 1rem; }
+
+noscript .card { border-color: var(--error-line); }
+
+/* ---------- Print ---------- */
+@media print {
+    body { background: #fff; }
+    .masthead { background: var(--evergreen); padding: 1.2rem 1rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .masthead .timechip, .btn, .btn-row, .linklike, footer .no-print { display: none !important; }
+    main { margin-top: 0.5rem; }
+    .card { box-shadow: none; break-inside: avoid; margin-bottom: 0.8rem; }
+    .card.twilight { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .card.twilight h2 { color: var(--evergreen); }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+    <p class="brandline">
+        <span>MF Landscape &amp; Design</span>
+        <span class="sep">·</span>
+        <span>Luxury Pools by MF</span>
+    </p>
+    <h1>May we photograph your outdoor space?</h1>
+    <p class="lede">A short consent form and session scheduler for featuring your property in our portfolio and advertising.</p>
+    <span class="timechip">Takes about 2 minutes</span>
+</header>
+
+<main>
+
+    <!-- Invitation -->
+    <section class="card" id="invite">
+        <p class="eyebrow">An invitation</p>
+        <h2>Hi <span id="greetName">there</span> — your project turned out beautifully.</h2>
+        <span class="pill" id="addressPill" hidden></span>
+        <p>Your <span id="projectPhrase">completed project</span> is exactly the kind of work we're proudest of, and we'd love to photograph it. With your permission, a professional photographer will spend about <strong>1–2 hours</strong> capturing photos and video of your landscape, hardscape, and pool areas — images we may feature on our website, Google Business Profile, social media, and printed advertising.</p>
+        <p class="smallprint">Participation is entirely voluntary and never affects your service. Everything you need to know is below.</p>
+    </section>
+
+    <!-- Success panel (hidden until signed) -->
+    <section class="card success" id="successCard" hidden aria-live="polite">
+        <svg class="success-check" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" fill="none" stroke="#b28a4c" stroke-width="2.5"/>
+            <path d="M15 27l7.5 7.5L37 20" fill="none" stroke="#1e3d31" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="eyebrow">You're on the schedule</p>
+        <h2>Thank you<span id="successName"></span>!</h2>
+        <p class="success-when" id="successWhen"></p>
+        <p class="success-where" id="successWhere"></p>
+        <div id="sentNote" hidden>
+            <p>We've received your signed consent. We'll be in touch to confirm the details, and our crew will stop by beforehand for regular maintenance so everything looks its best.</p>
+        </div>
+        <div id="mailtoNote" hidden>
+            <h3>One last step — send it to us</h3>
+            <p>Tap the button below and your email app will open with your signed form filled in. Just press <strong>send</strong>.</p>
+            <div class="btn-row">
+                <a class="btn btn-primary" id="mailtoBtn" href="#">Email my signed form</a>
+            </div>
+            <p class="smallprint">Email didn't open?
+                <button type="button" class="linklike" id="copyBtn">Copy the summary</button>
+                <span id="copyFeedback">Copied!</span>
+                <span id="copyTarget"></span>
+            </p>
+        </div>
+        <h3>Add it to your calendar</h3>
+        <p class="smallprint">The invite includes a day-before reminder with the quick prep list.</p>
+        <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="icsBtn">Apple / Outlook (.ics)</button>
+            <a class="btn btn-secondary" id="gcalBtn" href="#" target="_blank" rel="noopener">Google Calendar</a>
+        </div>
+        <p class="smallprint"><button type="button" class="linklike" id="printBtn">Print or save a copy for your records</button></p>
+    </section>
+
+    <!-- What to expect -->
+    <section class="card" id="expect">
+        <p class="eyebrow">What to expect</p>
+        <h2>Easy for you, start to finish</h2>
+        <ol class="steps">
+            <li><strong>We prep your property first.</strong> Before the shoot, the MF crew will come through as part of your regular property maintenance so lawns, plantings, and pool areas look their very best. We'll give you a heads-up before that visit.</li>
+            <li><strong>The session takes about 1–2 hours.</strong> A professional photographer and/or an MF representative will arrive at your scheduled time to capture photos and video, which may include aerial drone footage.</li>
+            <li><strong>You don't need to do a thing.</strong> Beyond access — unlocked gates — our team won't need your assistance, and you don't need to be home. We'll do our very best not to disturb you.</li>
+            <li><strong>Then we show off your space.</strong> The finished images may appear on our website, Google Business Profile, social media, flyers, and other advertising — always without your name or address.</li>
+        </ol>
+    </section>
+
+    <!-- Prep checklist -->
+    <section class="card" id="prep">
+        <p class="eyebrow">Before we arrive</p>
+        <h2>A quick once-over sets the scene</h2>
+        <ul class="checklist">
+            <li>Put away personal belongings — toys, towels, tools, pool floats</li>
+            <li>Remove grill covers, furniture covers, and patio umbrellas</li>
+            <li>Leave gates unlocked — side yard and pool gates — or send access instructions below</li>
+            <li>Move vehicles out of the driveway, if possible</li>
+            <li>Keep pets comfortably indoors during the session</li>
+            <li>Evening session? Leave landscape and pool lighting on — or we'll adjust the timers</li>
+        </ul>
+        <p class="reassure">Don't worry about the lawn, beds, or pool water — our maintenance visit has that covered.</p>
+    </section>
+
+    <!-- Twilight -->
+    <section class="card twilight" id="twilightCard">
+        <p class="eyebrow">A note on timing</p>
+        <h2>Why we love twilight</h2>
+        <p>Landscape and pool lighting is at its most dramatic at dusk — glowing paths, shimmering water, evening sky. Some properties are best captured then, so if your session is scheduled for the late afternoon or evening, that's why. The twilight shots are always worth it.</p>
+        <p class="twilight-badge" id="twilightBadge">Your session is set for the late afternoon or evening — we've timed it to capture your lighting at its best.</p>
+    </section>
+
+    <!-- Form -->
+    <form id="consentForm" novalidate>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="project_ref" id="projectRef">
+        <input type="hidden" name="source_url" id="sourceUrl">
+
+        <!-- Schedule -->
+        <section class="card" id="schedule">
+            <p class="eyebrow">Your session</p>
+            <h2>Confirm your appointment</h2>
+            <p class="smallprint" id="scheduleHint">Choose the date and time that work best — we'll confirm with you.</p>
+            <div class="grid2">
+                <div class="field">
+                    <label for="sessionDate">Session date</label>
+                    <input type="date" id="sessionDate" name="session_date" required>
+                </div>
+                <div class="field">
+                    <label for="sessionTime">Start time</label>
+                    <input type="time" id="sessionTime" name="session_time" step="900" required>
+                </div>
+            </div>
+        </section>
+
+        <!-- Permissions -->
+        <section class="card" id="consents">
+            <p class="eyebrow">Permissions &amp; release</p>
+            <h2>What you're saying yes to</h2>
+
+            <label class="consent">
+                <input type="checkbox" name="consent_property_access" value="agreed" required>
+                <span>
+                    <strong>Property access</strong>
+                    <span class="body">I authorize MF Landscape &amp; Design and/or Luxury Pools by MF ("MF") and their designated photographer or videographer to be on my property at the scheduled session time — typically 1–2 hours — and for the MF crew to come through beforehand for regular property maintenance. Beyond access, such as unlocked gates, the team won't need my assistance and will do their best not to disturb my household.</span>
+                </span>
+            </label>
+
+            <label class="consent">
+                <input type="checkbox" name="consent_media_capture" value="agreed" required>
+                <span>
+                    <strong>Photos, video &amp; drone</strong>
+                    <span class="body">I consent to still photography and video of my property's exterior spaces — landscape, hardscape, pool, and outdoor living areas — including aerial drone footage where conditions and regulations allow. Interior spaces will not be photographed. The team will take care to keep people, vehicles, house numbers, and personal items out of frame; anything captured incidentally may be blurred or edited out.</span>
+                </span>
+            </label>
+
+            <label class="consent">
+                <input type="checkbox" name="consent_promotional_use" value="agreed" required>
+                <span>
+                    <strong>Where the images may appear</strong>
+                    <span class="body">MF may use, edit, and publish the media for portfolio and advertising purposes — including its websites, Google Business Profile, social media, printed pieces such as flyers, brochures, and postcards, email newsletters, paid advertising, and industry award or trade submissions.</span>
+                </span>
+            </label>
+
+            <label class="consent">
+                <input type="checkbox" name="consent_ownership_release" value="agreed" required>
+                <span>
+                    <strong>Ownership &amp; release</strong>
+                    <span class="body">The photographs and footage showcase the finished work of MF's designers and crews. I agree that all media created during the session — and all intellectual-property rights in it, including copyright — are and will remain the sole property of MF. I waive any right to inspect or approve the finished media or its use, and I understand no payment or royalty is owed to me. I release MF, its photographer, and its marketing partners from any claims connected to the use of this media as described here. I may withdraw this consent for future publications by writing to MF; materials already produced or published may continue to be used.</span>
+                </span>
+            </label>
+
+            <p class="privacy-note"><strong>Your privacy, always:</strong> we never publish your name, street address, or anything that identifies your home's location. Projects are credited simply — for example, "Private residence."</p>
+        </section>
+
+        <!-- Sign -->
+        <section class="card" id="sign">
+            <p class="eyebrow">Confirm &amp; sign</p>
+            <h2>Almost done</h2>
+
+            <div class="grid2">
+                <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" name="full_name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+            </div>
+            <div class="grid2">
+                <div class="field">
+                    <label for="phone">Mobile phone <span class="hint">(optional)</span></label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel">
+                </div>
+                <div class="field">
+                    <label>Preferred contact</label>
+                    <div class="radio-row">
+                        <label><input type="radio" name="preferred_contact" value="email" checked> Email</label>
+                        <label><input type="radio" name="preferred_contact" value="text"> Text</label>
+                    </div>
+                </div>
+            </div>
+            <div class="field">
+                <label for="propertyAddress">Property address</label>
+                <input type="text" id="propertyAddress" name="property_address" autocomplete="street-address" required>
+            </div>
+            <div class="field">
+                <label for="notes">Anything we should know? <span class="hint">(optional — gate codes, pets, areas to skip, timing)</span></label>
+                <textarea id="notes" name="notes"></textarea>
+            </div>
+
+            <fieldset>
+                <label class="agree">
+                    <input type="checkbox" name="owner_authorized" value="agreed" required>
+                    <span>I am the owner of this property, or I'm authorized to grant these permissions on the owner's behalf.</span>
+                </label>
+                <label class="agree">
+                    <input type="checkbox" name="esignature_consent" value="agreed" required>
+                    <span>I agree that typing my name below and submitting this form is my electronic signature — as binding as a signature in ink.</span>
+                </label>
+            </fieldset>
+
+            <div class="field" style="margin-top:1.1rem">
+                <label for="typedSignature">Type your name to sign</label>
+                <input type="text" id="typedSignature" name="typed_signature" autocomplete="off" required>
+                <div class="sig-preview empty" id="sigPreview" aria-hidden="true">Your signature</div>
+                <p class="sig-date">Signed <span id="sigDate"></span></p>
+            </div>
+
+            <div class="errorbox" id="errorBox" role="alert">
+                <strong>Almost there — a few things need attention:</strong>
+                <ul id="errorList"></ul>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Confirm session &amp; sign</button>
+            <p class="smallprint" style="text-align:center; margin-top:0.8rem">You'll be able to add the appointment to your calendar on the next step.</p>
+        </section>
+    </form>
+
+    <noscript>
+        <section class="card">
+            <p>This form needs JavaScript to submit. Please enable it, or contact us directly and we'll take care of you.</p>
+        </section>
+    </noscript>
+
+</main>
+
+<footer>
+    <p class="brands">MF Landscape &amp; Design · Luxury Pools by MF</p>
+    <p>Questions? Call or text <a id="footPhone" href="#"></a> · <a id="footEmail" href="#"></a></p>
+    <p class="no-print">Prefer we skip the shoot? <a id="declineLink" href="#">Just let us know</a> — it never affects your service.</p>
+    <p class="tiny">© <span id="year"></span> MF Landscape &amp; Design · Luxury Pools by MF. All photography remains the property of MF.</p>
+</footer>
+
+<script>
+/* =========================================================================
+   CONFIG — customize these values before sending the form to clients.
+   ========================================================================= */
+const CONFIG = {
+    brandLandscape: "MF Landscape & Design",
+    brandPools: "Luxury Pools by MF",
+    email: "photos@mflandscapedesign.com",   // ← REPLACE: where signed forms are sent
+    phone: "(555) 012-3456",                 // ← REPLACE: business phone
+    formEndpoint: "",                        // ← OPTIONAL: e.g. "https://formspree.io/f/yourid"
+                                             //    Leave "" to use the email fallback.
+    sessionMinutes: 120,                     // calendar hold length (1–2 hr session)
+    twilightStartHour: 15                    // sessions at/after 3pm show the twilight note
+};
+
+/* ========================================================================= */
+const $ = (id) => document.getElementById(id);
+const enc = encodeURIComponent;
+const pad = (n) => String(n).padStart(2, "0");
+
+const form = $("consentForm");
+const dateInput = $("sessionDate");
+const timeInput = $("sessionTime");
+
+/* ---------- Prefill from URL params (?name=&address=&date=&time=&project=&ref=) ---------- */
+const params = new URLSearchParams(location.search);
+(function prefill() {
+    const name = params.get("name");
+    const address = params.get("address");
+    const date = params.get("date");
+    const time = params.get("time");
+    const project = params.get("project");
+    const ref = params.get("ref");
+
+    if (name) {
+        $("fullName").value = name;
+        $("greetName").textContent = name.trim().split(/\s+/)[0];
+    }
+    if (address) {
+        $("propertyAddress").value = address;
+        $("addressPill").textContent = address;
+        $("addressPill").hidden = false;
+    }
+    if (project) $("projectPhrase").textContent = project;
+    if (ref) $("projectRef").value = ref;
+    if (date) dateInput.value = date;
+    if (time) timeInput.value = time;
+    if (date || time) {
+        $("scheduleHint").textContent =
+            "We've proposed the time below — adjust it if another works better and we'll confirm with you.";
+    }
+    $("sourceUrl").value = location.href;
+})();
+
+/* ---------- Small dynamic bits ---------- */
+$("year").textContent = new Date().getFullYear();
+$("sigDate").textContent = new Date().toLocaleDateString(undefined, {
+    year: "numeric", month: "long", day: "numeric"
+});
+$("footPhone").textContent = CONFIG.phone;
+$("footPhone").href = "tel:" + CONFIG.phone.replace(/[^+\d]/g, "");
+$("footEmail").textContent = CONFIG.email;
+$("footEmail").href = "mailto:" + CONFIG.email;
+$("declineLink").href = "mailto:" + CONFIG.email +
+    "?subject=" + enc("Photo session — I'll pass this time") +
+    "&body=" + enc("Hi MF team,\n\nI'd rather not have my property photographed right now.\n\nProperty address: \n\nThanks!");
+
+function updateTwilight() {
+    const t = timeInput.value;
+    const show = t && parseInt(t.split(":")[0], 10) >= CONFIG.twilightStartHour;
+    $("twilightBadge").classList.toggle("show", !!show);
+}
+timeInput.addEventListener("input", updateTwilight);
+updateTwilight();
+
+const sigInput = $("typedSignature");
+sigInput.addEventListener("input", () => {
+    const v = sigInput.value.trim();
+    $("sigPreview").textContent = v || "Your signature";
+    $("sigPreview").classList.toggle("empty", !v);
+});
+
+/* ---------- Validation ---------- */
+function validate() {
+    const errors = [];
+    const need = (el, msg) => {
+        const ok = el.type === "checkbox" ? el.checked : el.value.trim() !== "";
+        const box = el.closest("label.consent") || el;
+        box.classList.toggle("invalid", !ok);
+        if (!ok) errors.push(msg);
+        return ok;
+    };
+    need(dateInput, "Choose a session date.");
+    need(timeInput, "Choose a session start time.");
+    need($("fullName"), "Enter your full name.");
+    const emailEl = $("email");
+    const emailOk = /.+@.+\..+/.test(emailEl.value.trim());
+    emailEl.classList.toggle("invalid", !emailOk);
+    if (!emailOk) errors.push("Enter a valid email address.");
+    need($("propertyAddress"), "Enter the property address.");
+
+    let consentsOk = true;
+    ["consent_property_access", "consent_media_capture", "consent_promotional_use", "consent_ownership_release"]
+        .forEach((n) => { if (!need(form.elements[n], "")) consentsOk = false; });
+    if (!consentsOk) errors.push("Please confirm each of the four permission statements.");
+
+    need(form.elements["owner_authorized"], "Confirm you're authorized to sign for this property.");
+    need(form.elements["esignature_consent"], "Agree to sign electronically.");
+    need(sigInput, "Type your name as your signature.");
+
+    return errors.filter(Boolean);
+}
+
+/* ---------- Collect ---------- */
+function collect() {
+    const [y, m, d] = dateInput.value.split("-").map(Number);
+    const [hh, mm] = timeInput.value.split(":").map(Number);
+    const start = new Date(y, m - 1, d, hh, mm);
+    const end = new Date(start.getTime() + CONFIG.sessionMinutes * 60000);
+    return {
+        name: $("fullName").value.trim(),
+        firstName: $("fullName").value.trim().split(/\s+/)[0],
+        email: $("email").value.trim(),
+        phone: $("phone").value.trim(),
+        contact: form.elements["preferred_contact"].value,
+        address: $("propertyAddress").value.trim(),
+        notes: $("notes").value.trim(),
+        ref: $("projectRef").value,
+        signature: sigInput.value.trim(),
+        signedAt: new Date().toISOString(),
+        start, end,
+        pretty: start.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }) +
+                " at " + start.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+    };
+}
+
+/* ---------- Calendar (.ics + Google) ---------- */
+const compact = (d) =>
+    d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
+    "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+
+const escICS = (s) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+
+function foldICS(line) {
+    const out = [];
+    while (line.length > 74) { out.push(line.slice(0, 74)); line = " " + line.slice(74); }
+    out.push(line);
+    return out.join("\r\n");
+}
+
+function calendarDetails(data) {
+    return {
+        title: "Photo & video session — " + CONFIG.brandLandscape,
+        desc: "Exterior photo/video session with " + CONFIG.brandLandscape + " & " + CONFIG.brandPools +
+            " (approx. 1–2 hours; may include drone footage).\n\nQuick prep: personal items away, grill covers & umbrellas off, gates unlocked, pets indoors. Evening session? Leave landscape & pool lighting on.\n\nQuestions? " +
+            CONFIG.phone + " · " + CONFIG.email,
+        location: data.address
+    };
+}
+
+function buildICS(data) {
+    const c = calendarDetails(data);
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const uid = "mf-photo-" + compact(data.start) + "-" + (data.ref || "session").replace(/\W+/g, "") + "@mflandscape";
+    const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//MF Landscape & Design//Photo Session//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:" + uid,
+        "DTSTAMP:" + stamp,
+        "DTSTART:" + compact(data.start),
+        "DTEND:" + compact(data.end),
+        foldICS("SUMMARY:" + escICS(c.title)),
+        foldICS("LOCATION:" + escICS(c.location)),
+        foldICS("DESCRIPTION:" + escICS(c.desc)),
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        foldICS("DESCRIPTION:" + escICS("Photo session tomorrow — quick prep: personal items away, covers & umbrellas off, gates unlocked.")),
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ];
+    return lines.join("\r\n");
+}
+
+function downloadICS(data) {
+    const blob = new Blob([buildICS(data)], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "MF-photo-session.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function gcalURL(data) {
+    const c = calendarDetails(data);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + enc(c.title) +
+        "&dates=" + compact(data.start) + "/" + compact(data.end) +
+        "&location=" + enc(c.location) +
+        "&details=" + enc(c.desc);
+}
+
+/* ---------- Summary / mailto ---------- */
+function summaryText(data) {
+    return [
+        "PHOTO & VIDEO CONSENT — SIGNED",
+        CONFIG.brandLandscape + " · " + CONFIG.brandPools,
+        "----------------------------------------",
+        "Signed by: " + data.name,
+        "Property: " + data.address,
+        "Email: " + data.email + (data.phone ? "   Phone: " + data.phone : ""),
+        "Preferred contact: " + data.contact,
+        "Session: " + data.pretty + " (approx. 1–2 hours)",
+        data.ref ? "Project ref: " + data.ref : "",
+        data.notes ? "Notes: " + data.notes : "",
+        "----------------------------------------",
+        "Permissions confirmed:",
+        "[x] Property access (incl. advance maintenance visit)",
+        "[x] Photos, video & drone of exterior areas",
+        "[x] Promotional use (web, Google, social, print, ads)",
+        "[x] Media ownership & IP release; no compensation",
+        "[x] Owner or authorized signer",
+        "[x] Electronic signature agreed",
+        "",
+        "Electronic signature: " + data.signature,
+        "Signed at: " + data.signedAt,
+        "Form URL: " + location.href
+    ].filter(Boolean).join("\n");
+}
+
+function mailtoURL(data) {
+    return "mailto:" + CONFIG.email +
+        "?subject=" + enc("Signed photo consent — " + data.address) +
+        "&body=" + enc(summaryText(data));
+}
+
+/* ---------- Submit ---------- */
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errors = validate();
+    const errorBox = $("errorBox");
+    if (errors.length) {
+        $("errorList").innerHTML = errors.map((m) => "<li>" + m + "</li>").join("");
+        errorBox.classList.add("show");
+        const firstInvalid = document.querySelector(".invalid");
+        if (firstInvalid) firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+    }
+    errorBox.classList.remove("show");
+
+    const btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Signing…";
+    const data = collect();
+
+    if (CONFIG.formEndpoint) {
+        try {
+            const fd = new FormData(form);
+            fd.append("signed_at", data.signedAt);
+            fd.append("_subject", "Signed photo consent — " + data.address);
+            const res = await fetch(CONFIG.formEndpoint, {
+                method: "POST",
+                body: fd,
+                headers: { Accept: "application/json" }
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            showSuccess(data, "sent");
+        } catch (err) {
+            showSuccess(data, "mailto"); // graceful fallback if the endpoint is unreachable
+        }
+    } else {
+        showSuccess(data, "mailto");
+    }
+});
+
+function showSuccess(data, mode) {
+    $("successName").textContent = data.firstName ? ", " + data.firstName : "";
+    $("successWhen").textContent = data.pretty;
+    $("successWhere").textContent = data.address;
+    $("sentNote").hidden = mode !== "sent";
+    $("mailtoNote").hidden = mode !== "mailto";
+    if (mode === "mailto") $("mailtoBtn").href = mailtoURL(data);
+
+    $("icsBtn").onclick = () => downloadICS(data);
+    $("gcalBtn").href = gcalURL(data);
+    $("printBtn").onclick = () => window.print();
+    $("copyBtn").onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(summaryText(data));
+        } catch (err) {
+            const ta = document.createElement("textarea");
+            ta.value = summaryText(data);
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+        }
+        $("copyFeedback").style.display = "inline";
+        setTimeout(() => { $("copyFeedback").style.display = "none"; }, 2500);
+    };
+
+    form.hidden = true;
+    $("successCard").hidden = false;
+    $("successCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>
