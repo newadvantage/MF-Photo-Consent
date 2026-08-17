@@ -1,103 +1,80 @@
-# MF Photo & Video Consent Form
+# Outreach dashboard for the client sheet
 
-A single-file, mobile-first consent form and session scheduler for **MF Landscape & Design** and **Luxury Pools by MF**. Send clients a link by email or text; they read what to expect, confirm their session time, grant permission (property access + media usage + IP release), sign electronically, and add the appointment to their own calendar.
+Turns *Photography - MF Landscape & Design / Luxury Pools By MF* into the outreach dashboard: who's been invited, who hasn't replied, who needs a reminder — and buttons that send them.
 
-Everything lives in [`index.html`](./index.html) — no build step, no dependencies. Host it anywhere and share the link.
+Nothing new to maintain. The script adds columns to the sheet you already keep and leaves `NAME`, `ADDRESS`, `READY`, `TYPE`, `TWILIGHT` and `DRONE` exactly as they are.
 
-## What the client sees
+## Setup — once, about two minutes
 
-1. **A personal invitation** — greeting and property address (prefilled from the link you send).
-2. **What to expect** — the MF crew visits beforehand for regular maintenance; the shoot takes 1–2 hours; photos/video and possibly drone footage; the photographer and/or MF rep needs nothing but access and won't disturb them.
-3. **Prep checklist** — put away personal belongings, remove grill covers and umbrellas, unlock gates, pets indoors, etc.
-4. **Twilight note** — explains why some sessions are scheduled for late afternoon/evening (landscape and pool lighting). If their appointment time is 3 pm or later, a highlighted note tells them their session was timed for it.
-5. **Permissions & release** — four plain-English consent statements: property access, photo/video/drone capture, promotional use (website, Google Business Profile, social, flyers, ads), and media **ownership & IP release** (media belongs to MF, no approval rights, no compensation, written revocation for future use only). Plus a privacy promise: name and address are never published.
-6. **Sign** — contact details, notes field (gate codes, pets, areas to skip), owner/authorization + e-signature checkboxes, and a typed signature with a live script preview.
-7. **Confirmation** — a success screen with **Add to calendar** buttons: an `.ics` download (Apple/Outlook) and a Google Calendar link. The invite blocks 2 hours and includes a day-before reminder with the prep list. They can also print/save a copy.
+1. Open the sheet → **Extensions → Apps Script**.
+2. Delete whatever's in `Code.gs`, paste in [`Code.gs`](./Code.gs) from this folder, and click **Save**.
+3. In the toolbar's function dropdown pick **`setupDashboard`**, then click **Run**.
+4. Google asks for authorization the first time — **Review permissions** → pick your account → **Advanced** → **Go to (project name)** → **Allow**. It's asking because the script sends mail as you and edits the sheet.
+5. Go back to the sheet and reload the tab. An **MF Photo** menu appears next to Help.
 
-## 1. Customize before sending
+That's it. The script added the tracking columns, a **Dashboard** tab, and colour-coding.
 
-Open `index.html` and edit the `CONFIG` block at the top of the `<script>` section:
+## Day-to-day
 
-| Key | What it is |
+**Fill in `EMAIL`.** Nothing sends without it — the source sheet has no email addresses, so this is the one bit of data entry. `GREETING` is the first name (`Jane`); leave it blank and the email greets by the `NAME` column instead.
+
+**Set `SESSION DATE` / `SESSION TIME`** if you're proposing a slot. Both flow into the client's form link, and a time of 15:00 or later shows them the twilight note. Leave them blank and the client picks a time themselves.
+
+**Send.** Select any cell in the rows you want → **MF Photo → Send invite to selected rows**. You get a confirmation listing exactly who's about to be emailed, and anyone missing an email address is named and skipped rather than silently dropped.
+
+**Chase.** The `ACTION` column tells you where everyone stands:
+
+| ACTION | Meaning |
 | --- | --- |
-| `email` | Where signed client forms are sent — set to `thenewadvantage@gmail.com`. |
-| `contactEmail` | Public contact shown in the footer and calendar invite — set to `marketing@mflandscapedesign.com`. |
-| `bcc` | Blind-copied on emails the form generates (skipped when it matches the To address) — set to `thenewadvantage@gmail.com`. |
-| `phone` | Business phone shown in the footer and calendar invite — set to `(508) 404-4819`. |
-| `formEndpoint` | Optional form-collection endpoint (see below). Leave `""` for the email fallback. |
-| `sessionMinutes` | Calendar hold length (default 120 = 2 hours). |
-| `twilightStartHour` | Sessions starting at/after this hour (24h, default `15`) show the twilight note. |
+| `Add email` | No email address on the row |
+| `Ready to invite` | Ready to go, not yet contacted |
+| `Waiting` | Invited recently, still inside the reminder window |
+| `Needs reminder` | 5+ days since last contact, no reply — **red** |
+| `No reply` | Two reminders sent already, still nothing back — stop chasing |
+| `Done` | Confirmed, declined, or shot |
 
-## 2. Choose how you receive signed forms
+**MF Photo → Send reminders to everyone due** sends to every red row in one go, with the same confirmation step.
 
-**Option A — form endpoint (recommended).** Create a free form at [formspree.io](https://formspree.io) (or Basin/Getform), copy the endpoint URL (looks like `https://formspree.io/f/abcdwxyz`), and paste it into `CONFIG.formEndpoint`. Every signed form arrives in your inbox as a tidy record with a timestamp — a durable paper trail with no action needed from the client. If the endpoint is ever unreachable, the form automatically falls back to Option B.
+**Close the loop.** When a signed form lands in `thenewadvantage@gmail.com`, set that row's `STATUS` to `Confirmed`. `Declined` and `Shoot completed` end the chasing too.
 
-**Option B — email fallback (default, zero setup).** After signing, the client taps "Email my signed form," which opens their mail app with the complete signed summary addressed to `CONFIG.email`; they press send. There's also a copy-to-clipboard fallback if no mail app opens.
+## Adding real buttons to the sheet
 
-## 3. Host it
+The menu works everywhere including mobile. If you want a clickable button on the sheet itself:
 
-Any static host works — the whole product is one HTML file:
+1. **Insert → Drawing**, draw a rounded rectangle, label it *Send reminders*, **Save and Close**.
+2. Click the drawing → three-dot menu → **Assign script**.
+3. Type `sendAllDueReminders` and click OK.
 
-- **GitHub Pages** (this repo): Settings → Pages → deploy from the `main` branch → the form lives at `https://newadvantage.github.io/MF-Photo-Consent/`.
-- **Netlify Drop**: drag this folder onto [app.netlify.com/drop](https://app.netlify.com/drop) → instant URL.
-- **Your existing website**: upload as e.g. `yoursite.com/photo-consent/index.html`.
+The same works for `sendInvitesToSelected` and `refreshDashboard`.
 
-For texting, shorten the URL (Bitly or similar) so the SMS stays tidy.
+## What each menu item does
 
-## 4. Send it
+| Item | What happens |
+| --- | --- |
+| Send invite to selected rows | Emails the invitation, stamps `INVITE SENT`, sets `STATUS` |
+| Send reminder to selected rows | Emails a softer follow-up, stamps `REMINDER SENT`, bumps `REMINDERS` |
+| Send reminders to everyone due | Same, for every row flagged `Needs reminder` |
+| Preview email for selected row | Shows the exact text without sending anything |
+| Refresh dashboard | Recalculates the Dashboard tab |
+| Set up / repair columns | Re-runs setup; safe any time, it only fills in what's missing |
 
-**Email template**
+## Settings
 
-> **Subject:** May we photograph your project?
->
-> Hi {First name},
->
-> Your {project} came out beautifully, and we'd love to feature it in our portfolio and advertising. We're proposing a photo session on **{date} at {time}** — the whole visit takes about 1–2 hours and you won't need to do a thing besides a quick tidy-up and unlocked gates.
->
-> Everything to know, plus the consent form, is here (about 2 minutes):
-> {link}
->
-> Once you confirm, you can add the appointment straight to your calendar. Questions? Just reply.
->
-> — {Your name}, MF Landscape & Design · Luxury Pools by MF
+At the top of `Code.gs`:
 
-**SMS template**
-
-> Hi {First name}, it's {Your name} from MF Landscape & Design. Your {project} came out beautifully — we'd love to photograph it for our portfolio. Details + 2-min consent form: {link}
-
-## 5. Prefilled links from your project tracker
-
-The form reads URL parameters, so each client can get a personalized link — name, address, and proposed time already filled in:
-
-| Param | Example | Fills |
+| Setting | Default | What it does |
 | --- | --- | --- |
-| `name` | `Jane%20Smith` | Greeting + full-name field |
-| `address` | `42%20Beachside%20Ave%2C%20Westport` | Address pill + address field |
-| `date` | `2026-08-20` (YYYY-MM-DD) | Session date |
-| `time` | `18:30` (24-hour HH:MM) | Session time (also triggers the twilight note when ≥ 3 pm) |
-| `project` | `luxury%20pool%20%26%20spa` | "Your ___ came out beautifully" phrasing |
-| `ref` | `JOB-1042` | Hidden job reference, included in the signed record |
+| `formUrl` | `https://newadvantage.github.io/MF-Photo-Consent/` | Where the consent form is hosted — must match your deploy |
+| `bcc` | `thenewadvantage@gmail.com` | BCC'd on every invite and reminder, so you keep a record |
+| `contactEmail` | `marketing@mflandscapedesign.com` | Reply-to on outgoing mail |
+| `senderName` | `Matt` | Signs the emails |
+| `reminderAfterDays` | `5` | Days of silence before a row flags `Needs reminder` |
+| `maxReminders` | `2` | After this many, the row flags `No reply` instead |
 
-Example:
+## Worth knowing
 
-```
-https://yoursite.com/photo-consent/?name=Jane%20Smith&address=42%20Beachside%20Ave%2C%20Westport&date=2026-08-20&time=18:30&project=luxury%20pool%20%26%20spa&ref=JOB-1042
-```
-
-To mass-generate links from the Google Sheet that tracks your locations/addresses/completion status, add a formula column (adjust `A2`/`B2`/`C2`/`D2`/`E2` to your columns for name, address, date, time, and job ref):
-
-```
-="https://yoursite.com/photo-consent/?name="&ENCODEURL(A2)&"&address="&ENCODEURL(B2)&"&date="&TEXT(C2,"yyyy-mm-dd")&"&time="&TEXT(D2,"HH:mm")&"&ref="&ENCODEURL(E2)
-```
-
-Filter the sheet to completed properties, drag the formula down, and you have a ready-to-send personalized link per client.
-
-## 6. Track invites & reminders from your own sheet
-
-Your existing Google Sheet — *Photography - MF Landscape & Design / Luxury Pools By MF* — becomes the dashboard. [`sheet-dashboard/`](./sheet-dashboard/) holds an Apps Script that adds the tracking columns to that sheet, builds each client's personalized form link, and puts **Send invite** and **Send reminder** buttons on it. It highlights who's overdue for a nudge and keeps a running count of who's been invited, who's confirmed, and who hasn't replied.
-
-Setup is one paste and one click — see [`sheet-dashboard/README.md`](./sheet-dashboard/README.md).
-
-## A note on the legal language
-
-The permissions and release text is a solid, plain-English starting point (property access, media capture, promotional use, IP ownership, liability release, e-signature consent, revocation terms) — but it's a template, not legal advice. Have your attorney give it a quick read before wide use, especially for drone rules and release wording in your state. Keep the signed records (form-endpoint emails or printed copies) on file.
+- **Mail sends as you.** It goes out from your Gmail, using your normal daily send quota (2,000/day on Workspace, 500 on a free account) — nowhere near a constraint for 21 clients.
+- **Nothing sends without a confirmation.** Every send names the recipients first and can be cancelled.
+- **Double-sends are hard.** Reminders skip anyone already confirmed, declined, shot, or inside the reminder window, and the row stamps update immediately after each send.
+- **`FORM LINK` and `ACTION` are formulas.** Don't type over them; everything else is yours to edit.
+- **New clients**: paste them under the last row, then run **Set up / repair columns** to extend the formulas down.
