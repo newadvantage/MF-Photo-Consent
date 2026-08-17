@@ -92,9 +92,11 @@ To mass-generate links from the Google Sheet that tracks your locations/addresse
 
 Filter the sheet to completed properties, drag the formula down, and you have a ready-to-send personalized link per client.
 
-## 6. Track invites & responses
+## 6. Track invites & reminders from your own sheet
 
-The companion workbook `MF-Photo-Outreach-Tracker.xlsx` (upload to Google Drive, open as Google Sheets, share with the team as Editors) holds the client list and does the busywork. Paste clients in from the client sheet, and each row auto-generates the personalized form link, a one-click **Gmail draft** — personalized email, form link, and BCC to `thenewadvantage@gmail.com` already set — and the SMS text to copy. Log Invite Sent / Sent Via / Status per row (Not sent → Invite sent — awaiting reply → Confirmed / Declined / Shoot completed) and filter the Status column to see who needs a nudge. Signed forms arrive at `thenewadvantage@gmail.com`.
+Your existing Google Sheet — *Photography - MF Landscape & Design / Luxury Pools By MF* — becomes the dashboard. [`sheet-dashboard/`](./sheet-dashboard/) holds an Apps Script that adds the tracking columns to that sheet, builds each client's personalized form link, and puts **Send invite** and **Send reminder** buttons on it. It highlights who's overdue for a nudge and keeps a running count of who's been invited, who's confirmed, and who hasn't replied.
+
+Setup is one paste and one click — see [`sheet-dashboard/README.md`](./sheet-dashboard/README.md).
 
 ## A note on the legal language
 
