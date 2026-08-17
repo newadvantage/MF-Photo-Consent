@@ -20,8 +20,10 @@ Open `index.html` and edit the `CONFIG` block at the top of the `<script>` secti
 
 | Key | What it is |
 | --- | --- |
-| `email` | Where signed forms are sent. **Replace the placeholder.** |
-| `phone` | Business phone shown in the footer and calendar invite. **Replace the placeholder.** |
+| `email` | Where signed client forms are sent — set to `thenewadvantage@gmail.com`. |
+| `contactEmail` | Public contact shown in the footer and calendar invite — set to `marketing@mflandscapedesign.com`. |
+| `bcc` | Blind-copied on emails the form generates (skipped when it matches the To address) — set to `thenewadvantage@gmail.com`. |
+| `phone` | Business phone shown in the footer and calendar invite — set to `(508) 404-4819`. |
 | `formEndpoint` | Optional form-collection endpoint (see below). Leave `""` for the email fallback. |
 | `sessionMinutes` | Calendar hold length (default 120 = 2 hours). |
 | `twilightStartHour` | Sessions starting at/after this hour (24h, default `15`) show the twilight note. |
@@ -36,9 +38,9 @@ Open `index.html` and edit the `CONFIG` block at the top of the `<script>` secti
 
 Any static host works — the whole product is one HTML file:
 
-- **Netlify Drop** (fastest): drag this folder onto [app.netlify.com/drop](https://app.netlify.com/drop) → instant URL.
+- **GitHub Pages** (this repo): Settings → Pages → deploy from the `main` branch → the form lives at `https://newadvantage.github.io/MF-Photo-Consent/`.
+- **Netlify Drop**: drag this folder onto [app.netlify.com/drop](https://app.netlify.com/drop) → instant URL.
 - **Your existing website**: upload as e.g. `yoursite.com/photo-consent/index.html`.
-- **Vercel / GitHub Pages**: standard static deploy.
 
 For texting, shorten the URL (Bitly or similar) so the SMS stays tidy.
 
@@ -89,6 +91,10 @@ To mass-generate links from the Google Sheet that tracks your locations/addresse
 ```
 
 Filter the sheet to completed properties, drag the formula down, and you have a ready-to-send personalized link per client.
+
+## 6. Track invites & responses
+
+The companion workbook `MF-Photo-Outreach-Tracker.xlsx` (upload to Google Drive, open as Google Sheets, share with the team as Editors) holds the client list and does the busywork. Paste clients in from the client sheet, and each row auto-generates the personalized form link, a one-click **Gmail draft** — personalized email, form link, and BCC to `thenewadvantage@gmail.com` already set — and the SMS text to copy. Log Invite Sent / Sent Via / Status per row (Not sent → Invite sent — awaiting reply → Confirmed / Declined / Shoot completed) and filter the Status column to see who needs a nudge. Signed forms arrive at `thenewadvantage@gmail.com`.
 
 ## A note on the legal language
 

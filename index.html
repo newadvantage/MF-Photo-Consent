@@ -667,8 +667,10 @@ noscript .card { border-color: var(--error-line); }
 const CONFIG = {
     brandLandscape: "MF Landscape & Design",
     brandPools: "Luxury Pools by MF",
-    email: "photos@mflandscapedesign.com",   // ← REPLACE: where signed forms are sent
-    phone: "(555) 012-3456",                 // ← REPLACE: business phone
+    email: "thenewadvantage@gmail.com",       // where signed client forms are sent (To:)
+    contactEmail: "marketing@mflandscapedesign.com", // public contact shown on the page
+    bcc: "thenewadvantage@gmail.com",         // blind-copied on emails this form generates
+    phone: "(508) 404-4819",                  // business phone
     formEndpoint: "",                        // ← OPTIONAL: e.g. "https://formspree.io/f/yourid"
                                              //    Leave "" to use the email fallback.
     sessionMinutes: 120,                     // calendar hold length (1–2 hr session)
@@ -721,11 +723,13 @@ $("sigDate").textContent = new Date().toLocaleDateString(undefined, {
 });
 $("footPhone").textContent = CONFIG.phone;
 $("footPhone").href = "tel:" + CONFIG.phone.replace(/[^+\d]/g, "");
-$("footEmail").textContent = CONFIG.email;
-$("footEmail").href = "mailto:" + CONFIG.email;
-$("declineLink").href = "mailto:" + CONFIG.email +
+const contactEmail = CONFIG.contactEmail || CONFIG.email;
+$("footEmail").textContent = contactEmail;
+$("footEmail").href = "mailto:" + contactEmail;
+$("declineLink").href = "mailto:" + contactEmail +
     "?subject=" + enc("Photo session — I'll pass this time") +
-    "&body=" + enc("Hi MF team,\n\nI'd rather not have my property photographed right now.\n\nProperty address: \n\nThanks!");
+    "&body=" + enc("Hi MF team,\n\nI'd rather not have my property photographed right now.\n\nProperty address: \n\nThanks!") +
+    (CONFIG.bcc && CONFIG.bcc !== contactEmail ? "&bcc=" + enc(CONFIG.bcc) : "");
 
 function updateTwilight() {
     const t = timeInput.value;
@@ -815,7 +819,7 @@ function calendarDetails(data) {
         title: "Photo & video session — " + CONFIG.brandLandscape,
         desc: "Exterior photo/video session with " + CONFIG.brandLandscape + " & " + CONFIG.brandPools +
             " (approx. 1–2 hours; may include drone footage).\n\nQuick prep: personal items away, grill covers & umbrellas off, gates unlocked, pets indoors. Evening session? Leave landscape & pool lighting on.\n\nQuestions? " +
-            CONFIG.phone + " · " + CONFIG.email,
+            CONFIG.phone + " · " + (CONFIG.contactEmail || CONFIG.email),
         location: data.address
     };
 }
@@ -901,7 +905,8 @@ function summaryText(data) {
 function mailtoURL(data) {
     return "mailto:" + CONFIG.email +
         "?subject=" + enc("Signed photo consent — " + data.address) +
-        "&body=" + enc(summaryText(data));
+        "&body=" + enc(summaryText(data)) +
+        (CONFIG.bcc && CONFIG.bcc !== CONFIG.email ? "&bcc=" + enc(CONFIG.bcc) : "");
 }
 
 /* ---------- Submit ---------- */
